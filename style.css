@@ -1,0 +1,73 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background-color: #000; /* Fundo preto para o corpo, já que o canvas cobre */
+}
+
+canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* Garante que o canvas fique abaixo dos elementos de UI */
+}
+
+/* Estilo para os menus (inicial, pausa, fim de jogo) */
+.game-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8); /* Fundo semi-transparente */
+    color: white;
+    padding: 30px 50px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 10; /* Garante que os menus fiquem acima do canvas */
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); /* Sombra neon */
+    border: 2px solid rgb(255, 166, 0);
+    display: none; /* Inicialmente oculto, o JS vai mostrar quando necessário */
+}
+
+.game-menu h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: rgb(255, 0, 0); /* Título em cor neon */
+    text-shadow: 0 0 10px rgb(255, 0, 0);
+}
+
+.game-menu p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.game-menu button {
+    background-color: #ba0000; /* Azul padrão, pode ser ajustado */
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin: 10px; /* Espaçamento entre botões */
+    box-shadow: 0 0 10px rgba(139, 0, 0, 0.7); /* Sombra para botões */
+}
+
+.game-menu button:hover {
+    background-color: #7a0000; /* Tom mais escuro no hover */
+    transform: scale(1.05); /* Pequeno zoom no hover */
+}
+
+.game-menu button:active {
+    transform: scale(0.98); /* Efeito de clique */
+}
+
+/* Esconder os menus por padrão, o JavaScript controlará a visibilidade */
+#startMenu, #pauseMenu, #endMenu {
+    display: none;
+}
